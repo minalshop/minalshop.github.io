@@ -7,7 +7,7 @@
     <link rel="icon" href="/favicon.ico" type="image/x-icon" />
     <!-- PWA: installable app (manifest, icons and service worker served from the site root) -->
     <link rel="manifest" href="/manifest.json" />
-    <meta name="theme-color" content="#fd6a0e" />
+    <meta name="theme-color" content="#062A5E" />
     <link rel="apple-touch-icon" href="/icons/icon-192.png" />
     <script>
       if ('serviceWorker' in navigator) {
@@ -434,7 +434,70 @@
       @media (prefers-reduced-motion: reduce){ *{transition:none!important;scroll-behavior:auto!important} }
       @media (prefers-reduced-motion: reduce){ .welcome-overlay *{animation:none!important} }
     </style>
-  </head>
+  
+<style id="roshanex-override">
+/* Roshanex-style design: navy #062A5E + bright green #22E33A (Islam, 15 Dec 2026) */
+:root{--ink:#062A5E;--ink2:#42597a;--bg-soft:#eef4ff;--surface2:#eef4ff;
+--line:#d7e0ec;--line-strong:#b9c8dc;--accent:#22E33A;--accent-btn:#22E33A;
+--accent-btn-hover:#16c22e;--accent-ink:#062A5E;--accent-soft:#e7ffe9;
+--green:#16a34a;--radius:18px;--shadow:0 10px 30px rgba(6,42,94,.10);
+--shadow-lg:0 18px 44px rgba(6,42,94,.16)}
+/* Announcement bars: scrolling marquee (Islam: upar wali patti chalni chahiye) */
+.promo{background:#062A5E;color:#fff;overflow:hidden;white-space:nowrap;padding:10px 0;text-align:left}
+.promo-offer{background:#22E33A;color:#062A5E;overflow:hidden;white-space:nowrap;padding:10px 0;text-align:left;font-weight:800}
+.marquee-track{display:inline-flex;will-change:transform;animation:minal-marquee 24s linear infinite}
+.promo-offer .marquee-track{animation-duration:20s}
+.marquee-copy{flex:none;padding-right:3.5rem}
+.promo:hover .marquee-track,.promo-offer:hover .marquee-track{animation-play-state:paused}
+@keyframes minal-marquee{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.marquee-track{animation:none}.promo,.promo-offer{white-space:normal;text-align:center}}
+.topbar{border-bottom:3px solid #22E33A}
+.search:focus-within{border-color:#062A5E;box-shadow:0 0 0 3px rgba(34,227,58,.35)}
+.app-btn{border-color:#062A5E;color:#062A5E}
+.app-btn:hover{background:#e7ffe9;border-color:#062A5E;color:#062A5E}
+.cart-count{background:#22E33A;color:#062A5E}
+.catnav a:hover{color:#062A5E}
+.catnav a[aria-current="true"]{color:#062A5E;box-shadow:inset 0 -3px 0 #22E33A}
+.hero{background:linear-gradient(135deg,#062A5E,#0a3d82);color:#fff;border-radius:28px;padding:44px 36px;margin-top:24px;overflow:hidden}
+.hero h1 em{color:#22E33A}
+.hero h1 .hl-warm{text-decoration-color:#22E33A;text-decoration-thickness:6px}
+.hero .lead{color:#dbe7f7}
+.hero-badge{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.28);color:#fff}
+.hero-badge i{background:#22E33A}
+.hero-badge em{color:#22E33A}
+.hero-points span{color:#dbe7f7}
+.hero .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+.btn{border-radius:999px}
+.btn-brand,.order-btn{background:#22E33A;color:#062A5E;font-weight:800}
+.btn-brand:hover,.order-btn:hover{background:#16c22e;color:#062A5E}
+.badge{background:#22E33A;color:#062A5E}
+.add-btn{background:#062A5E;border-radius:999px}
+.add-btn:hover{background:#0a3d82}
+.chip{border-radius:999px}
+.chip[aria-pressed="true"]{background:#062A5E;border-color:#062A5E;color:#fff}
+.card{border-radius:20px}
+.card:hover{border-color:#22E33A}
+.price{color:#062A5E;font-weight:900}
+.strip div{border-top:4px solid #22E33A;border-radius:16px}
+.shop-watermark{color:#062A5E;opacity:.08}
+footer{background:#062A5E;color:#dbe7f7;border-top:4px solid #22E33A}
+footer a{color:#22E33A}
+.foot-col h3{color:#fff}
+/* Shop by Category cards + HOT SELLING strip (preview design) */
+.rx-cats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0 6px}
+.rx-cat{background:#062A5E;color:#fff;border-radius:20px;padding:22px;min-height:150px;position:relative;overflow:hidden;text-decoration:none;display:block}
+.rx-cat:after{content:"";position:absolute;width:120px;height:120px;background:#22E33A;border-radius:50%;right:-45px;top:-45px}
+.rx-cat small{opacity:.85;font-weight:700;position:relative;z-index:1}
+.rx-cat h3{font-size:1.45rem;margin:34px 0 6px;position:relative;z-index:1}
+.rx-cat p{opacity:.9;margin:0;position:relative;z-index:1}
+.rx-cat:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+.rx-hot{display:flex;gap:10px;overflow:auto;margin:22px 0 4px;padding-bottom:4px}
+.rx-hot span{border:1px solid var(--line);border-radius:999px;padding:11px 16px;white-space:nowrap;font-weight:800;color:#062A5E;background:#fff}
+.rx-hot .on{background:#062A5E;color:#fff;border-color:#062A5E}
+.rx-head{font-size:clamp(1.7rem,3.4vw,2.4rem);font-weight:800;margin:38px 0 4px;color:#062A5E}
+@media(max-width:820px){.rx-cats{grid-template-columns:1fr 1fr}.hero{padding:32px 22px}}
+</style>
+</head>
   <body>
     <!-- Welcome banner: once per session, sits over the top of the shop, tap or wait 2s to dismiss -->
     <div class="welcome-overlay" id="welcomeOverlay" role="status" aria-label="Welcome to MINAL Shop">
@@ -527,7 +590,17 @@
         </div>
       </div>
 
-      <!-- Trust strip -->
+      
+<!-- Roshanex-style: Shop by Category + HOT SELLING (links use existing category filters) -->
+<h2 class="rx-head">Shop by Category</h2>
+<div class="rx-cats">
+<a class="rx-cat" href="#shop" data-navcat="all"><small>Most loved</small><h3>🐾 Pets</h3><p>Dog &amp; cat toys, beds, grooming &amp; more →</p></a>
+<a class="rx-cat" href="#shop" data-navcat="home"><small>Everyday helpers</small><h3>🏠 Home &amp; Kitchen</h3><p>Clever helpers for cooking, cleaning &amp; organising →</p></a>
+<a class="rx-cat" href="#shop" data-navcat="electronics"><small>Daily tech</small><h3>📱 Tech &amp; Mobile</h3><p>Chargers, cables &amp; gadgets →</p></a>
+<a class="rx-cat" href="#shop" data-navcat="beauty"><small>Look &amp; feel good</small><h3>💄 Beauty &amp; Fashion</h3><p>Beauty, fashion &amp; fitness picks →</p></a>
+</div>
+<div class="rx-hot" aria-label="Hot selling"><span class="on">🔥 HOT SELLING</span><span>Pet Water Fountain</span><span>Dog Beds</span><span>Cat Toys</span><span>Grooming</span><span>Home Essentials</span><span>Buy 5, Get 1 FREE</span></div>
+<!-- Trust strip -->
       <div class="strip" aria-label="Store highlights">
         <div><strong>For Pets, Home &amp; More</strong><span>Pet favourites plus everyday essentials for the whole home</span></div>
         <div><strong>Free Shipping</strong><span>On orders over <span data-money="75">$75</span> (USA, UK, Canada, Australia, Ireland, New Zealand, Netherlands &amp; Germany)</span></div>
@@ -2768,5 +2841,16 @@
         }
       })();
     </script>
-  </body>
+  
+<script id="roshanex-marquee">
+/* Announcement-bar marquee: wrap each bar's content in a duplicated scrolling track */
+(function(){
+  document.querySelectorAll('.promo,.promo-offer').forEach(function(bar){
+    if(bar.querySelector('.marquee-track'))return;
+    var html=bar.innerHTML;
+    bar.innerHTML='<span class="marquee-track"><span class="marquee-copy">'+html+'</span><span class="marquee-copy" aria-hidden="true">'+html+'</span></span>';
+  });
+})();
+</script>
+</body>
 </html>
